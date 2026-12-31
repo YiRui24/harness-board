@@ -65,6 +65,23 @@ bash dev/start-mock.sh
 
 消息形态的约定见 `board/normalize.py`（`kind`: text / question / approval / publish / queue / tool / diff / plan / error）。维护说明见 [AGENTS.md](AGENTS.md)。
 
+## 可选的助手配置检查
+
+清理技能或 MCP 前，可以先离线查看移除单项后会少哪些入口。脚本只读指定文件，不启动服务，不改总控板。需要 Python 3.11 或更高版本。检查技能时另需 PyYAML。总控板运行依赖不变。
+
+在仓库根目录用随附的虚构配置试跑。
+
+```bash
+python3 scripts/check_agent_setup.py --skill contrib/skills/agent-setup-review --mcp contrib/mcp.example.toml --rules AGENTS.md --require 只读
+```
+
+- 每种参数都可以重复传入，按各自的输入顺序从 1 编号。技能传包含 `SKILL.md` 的目录。输出只列序号、行号、状态与数量。
+- `names_lost` 表示单独撤下该目录后减少的有效名称数。同名项不会互相覆盖。这里仅校验 YAML 的名称和描述，未模拟各客户端的加载顺序或停用设置。
+- MCP 读取 TOML 的 `mcp_servers` 或 JSON 的 `mcpServers`。每个文件独立统计，条目按文件顺序编号。示例中单撤第一项，启用数从 1 变 0，单撤第二项仍是 1。只检查注册开关，不验证连接、权限或命令是否可用。
+- 规则按字面匹配整组文件，`locations` 给出文件序号和行号。撤下一条匹配行后，检查短语是否仍出现。请结合实际任务判断，注释和示例也会命中。
+
+退出码 0 表示完成且未发现技能或短语问题，1 表示需复核技能或缺少指定短语，2 表示输入有误。不要在参数中输入敏感短语。详细流程见[复核技能](contrib/skills/agent-setup-review/SKILL.md)。运行测试用 `python3 -m unittest discover -s tests`。
+
 ## 许可
 
 MIT，见 [LICENSE](LICENSE)。

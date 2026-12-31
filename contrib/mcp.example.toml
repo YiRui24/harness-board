@@ -1,0 +1,7 @@
+# 只供离线检查的虚构服务，勿用作运行配置。
+[mcp_servers.demo_reader]
+command = "demo-reader"
+
+[mcp_servers.demo_archive]
+command = "demo-archive"
+enabled = false
