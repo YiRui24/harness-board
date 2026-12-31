@@ -20,6 +20,10 @@
 5. `config.json`、`board-token.txt`、`board/data/`、日志、交接盘内容已在 `.gitignore`。不要用 `--force` 把它们加进去。
 6. 用户称呼来自 `config.json` 的 `ownerName`，不要把某个人的名字写死在界面里。
 
+## 助手配置复核
+
+使用 `scripts/check_agent_setup.py` 时仅检查指定输入。示例和测试使用虚构配置，不接入真实服务。不要提交个人配置、会话、备份或检查输出。未获得明确授权前保留现用配置，同名和低频只能作为复查线索。
+
 ## 协议备忘
 
 - Codex app-server v2：`ThreadItem`、`item/commandExecution/requestApproval`、`item/fileChange/requestApproval`、`item/tool/requestUserInput`、`thread/queue/*`、`queue_1.sqlite`。
